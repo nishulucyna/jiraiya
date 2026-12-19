@@ -1,0 +1,62 @@
+{
+  "story": {
+    "title": "The Drowned Bell",
+    "premise": "In a half-flooded river town, a ferryman and an archivist search for a lost registry while an old oath binds them.",
+    "style": "Close, atmospheric prose with short dialogue.",
+    "genre": "Low fantasy mystery",
+    "tone": "Quiet tension",
+    "pov": "third_limited",
+    "tense": "past",
+    "mc_id": 1
+  },
+  "characters": [
+    {"id": 1, "name": "Mira", "role": "ferryman", "personality": "cautious", "importance": 5, "tier": "main"},
+    {"id": 2, "name": "Dev", "role": "archivist", "personality": "impatient", "importance": 4, "tier": "main"},
+    {"id": 3, "name": "Nila", "role": "courier", "personality": "observant", "importance": 3, "tier": "supporting"}
+  ],
+  "notes": [
+    {"title": "The submerged bell", "kind": "promise", "triggers": "bell, ring, oath, promise",
+     "body": "Mira swore to Dev never to ring the drowned bell beneath Bell Quay. Ringing it would break her oath."},
+    {"title": "Ferry gate", "kind": "object", "triggers": "gate, knock, ferry",
+     "body": "The rusted ferry gate at Bell Quay opens after three knocks. Only Mira knows this."}
+  ],
+  "relationships": [
+    {"src": 1, "dst": 2, "state": "distrusts"},
+    {"src": 2, "dst": 1, "state": "respects"}
+  ],
+  "environments": [
+    {"id": 1, "name": "Bell Quay", "setting": "flooded steps", "tone": "tense", "rule": "no flame on water"},
+    {"id": 2, "name": "Hill Market", "setting": "canvas roofs", "tone": "lively", "rule": "stalls close at dusk"}
+  ],
+  "scenes": [
+    {"seq": 1, "places": [1], "cast": [1, 2], "importance": 5,
+     "summary": "Mira swore to Dev never to ring the submerged bell.",
+     "prose": "The water had climbed to the fourth step by the time Dev found her. Below the surface the old bell hung in its drowned tower, green and patient. \"Promise me,\" he said, and Mira, who promised nothing lightly, put her palm flat on the wet stone. \"I will never ring it,\" she told him. The river took the words and did not give them back."},
+    {"seq": 2, "places": [2], "cast": [3], "importance": 5,
+     "summary": "Nila hid the missing registry beneath the blue spice stall.",
+     "prose": "Nila waited until the spice seller turned to argue over saffron. Then she knelt, slid the oilcloth bundle beneath the blue stall's lowest plank and pressed it flat with her heel. The registry was heavier than any letter she had carried. She stood, brushed turmeric from her knees and walked on as if she had dropped a coin."},
+    {"seq": 3, "places": [1], "cast": [1], "importance": 4,
+     "summary": "Mira discovered that three knocks open the ferry gate.",
+     "prose": "The ferry gate had been rusted shut for a season. Mira struck it once in frustration, then twice, and on the third blow something inside the iron answered with a soft click. The gate swung inward over black water. She stood very still and counted the knocks again in her head."},
+    {"seq": 4, "places": [2], "cast": [2, 3], "importance": 3,
+     "summary": "Dev gave Nila a folded map of the upper roads.",
+     "prose": "Dev pressed the folded paper into Nila's hand without looking at her. \"The upper roads,\" he said. \"Avoid the toll bridge.\" She tucked the map inside her sleeve and noticed that his fingers were stained with archive ink."},
+    {"seq": 5, "places": [2], "cast": [3], "importance": 1,
+     "summary": "Nila counted baskets while the fruit sellers packed their carts.",
+     "prose": "As the light thinned, Nila leaned against a post and counted baskets: eleven of plums, six of figs, one of bruised pears no one wanted. The fruit sellers lashed their carts and argued about tomorrow's weather."},
+    {"seq": 6, "places": [2], "cast": [2], "importance": 1,
+     "summary": "Dev exchanged a bent coin for a cup of tea.",
+     "prose": "The tea seller bit the bent coin, frowned, and poured anyway. Dev drank standing up, too impatient to sit, watching the canvas roofs ripple in the wind."},
+    {"seq": 7, "places": [2], "cast": [3], "importance": 1,
+     "summary": "Nila tied a green ribbon around her empty satchel.",
+     "prose": "Nila found a green ribbon trampled near the cloth stall. She washed it in a rain barrel and tied it around the strap of her empty satchel, a small bright knot against the worn leather."},
+    {"seq": 8, "places": [1], "cast": [1, 2], "importance": 2,
+     "summary": "Dev pulled the ferry rope while Mira watched the rising tide.",
+     "prose": "Dev hauled on the ferry rope, hand over hand, his breath short. Mira did not help. She watched the tide climb another step toward the place where the bell slept, and she wondered how long a promise could hold back a river."}
+  ],
+  "draft": {
+    "direction": "Dev reaches for the rope. What does Mira do?",
+    "cast": [1, 2],
+    "places": [1]
+  }
+}

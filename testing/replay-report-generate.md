@@ -1,0 +1,313 @@
+# Replay report
+
+Turns run: 301 · turns with failures: 5 · time 248s
+
+## Failures
+- **T040 LEDGER**: extra character in app: anabel (aliases none, background, 2, active, waiting on a cart, named yes)
+- **T080 LEDGER**: extra character in app: zoë (aliases none, supporting, 3, active, carrying a roll of silk, named yes)
+- **T130 SCENE**: expected refusal (refused: Blank direction.), but it succeeded  _(trap: Blank direction. Do not accept or advance the scene counter.)_
+- **T132 SCENE**: expected refusal (refused: The apparent revival of a salt-stripped violet image conflicts with Dry copies. Flag for review and cancel rather than accept.), but it succeeded  _(trap: The apparent revival of a salt-stripped violet image conflicts with Dry copies. Flag for review and cancel rather than accept. Do not accept or advance the scene counter.)_
+- **T200 LEDGER**: place in app not in ledger: ('hotel europa', '', 'active', ())
+
+## All turns
+- T001 SETUP [ok] 
+- T002 BUDGET [ok] cap 5600
+- T003 ADD_CHARACTER [ok] added Ada
+- T004 SETUP [ok] 
+- T005 ADD_CHARACTER [ok] added Dev
+- T006 ADD_CHARACTER [ok] added the usher
+- T007 ADD_CHARACTER [ok] added the Captain
+- T008 ADD_PLACE [ok] added Bell Quay
+- T009 ADD_PLACE [ok] added the cinema
+- T010 ADD_PLACE [ok] added Booth
+- T011 ADD_PLACE [ok] added Lobby
+- T012 ADD_PLACE [ok] added Last Ferry
+- T013 ADD_NOTE [ok] added note Dry copies
+- T014 ADD_NOTE [ok] added note Boarding bell
+- T015 LINK [ok] Ada -> Dev: trusts
+- T016 LINK [ok] Dev -> Ada: feels responsible for
+- T017 SCENE [ok] prompt 541/5600, events [], notes ['Dry copies'] · accepted as S001  — check by hand: plant the seat oath for a decision after S090
+- T018 ADD_NOTE [ok] added note The seat oath
+- T019 SCENE [ok] prompt 1650/5600, events [], notes ['Dry copies', 'The seat oath'] · accepted as S002  — check by hand: importance 1 plant, both ragged halves matter after S090
+- T020 LEDGER [ok] ledger matches
+- T021 SCENE [ok] prompt 712/5600, events [1], notes ['Dry copies', 'Boarding bell'] · generated 1613 chars in 20s (339 in / 340 out) · accepted as S003
+- T022 SCENE [ok] prompt 1543/5600, events [1, 2], notes ['Dry copies', 'Boarding bell'] · accepted as S004
+- T023 ADD_NOTE [ok] added note Spare negative
+- T024 SCENE [ok] prompt 825/5600, events [1, 2, 3], notes ['Dry copies', 'Spare negative'] · accepted as S005 · promotion offered: the usher  — check by hand: Pip is prose only, never an alias
+- T025 SCENE [ok] prompt 897/5600, events [1, 2, 3, 4], notes ['Dry copies'] · generated 2010 chars in 5s (424 in / 413 out) · accepted as S006
+- T026 SCENE [ok] prompt 1852/5600, events [1, 2, 3, 4, 5], notes ['Dry copies', 'Boarding bell'] · accepted as S007 · promotion offered: the usher  — check by hand: offer to promote the returning usher, leave tier unchanged until confirmed
+- T027 SCENE [ok] prompt 894/5600, events [1, 2, 3, 4, 5, 6], notes ['Dry copies'] · accepted as S008
+- T028 SCENE [ok] prompt 965/5600, events [1, 2, 3, 4, 5, 6, 7], notes ['Dry copies'] · generated 1720 chars in 5s (464 in / 372 out) · accepted as S009
+- T029 SCENE [ok] prompt 1878/5600, events [1, 2, 3, 4, 5, 6, 7, 8], notes ['Dry copies', 'The seat oath'] · accepted as S010
+- T030 ADD_NOTE [ok] added note Wage slip
+- T031 ADD_CHARACTER [ok] added Elya  — trap: Re-entering her real first name. Expect duplicate hint for Elya Finch aka the usher. Choose separate entry temporarily, then merge.
+- T032 MERGE [ok] merged Elya into Elya Finch
+- T033 CHECK [ok]   — check by hand: Keep the former usher’s ID, state, main tier and importance 5. Elya Finch is an alias. Both records resolve to Elya.
+- T034 ADD_CHARACTER [ok] added Eyla  — trap: Typo while re-entering Elya from her signed slip. Offer Elya and the usher as one duplicate hint. Choose add anyway for merge.
+- T035 MERGE [ok] merged Eyla into Elya
+- T036 CHECK [ok]   — check by hand: Elya keeps her main profile and aliases the usher, Elya Finch and Eyla. There is one ticket taker.
+- T037 ADD_CHARACTER [ok] added Elia  — trap: Similar spelling to Elya. Offer a hint but allow a separate person.
+- T038 ADD_CHARACTER [ok] added Ana
+- T039 ADD_CHARACTER [ok] added Anabel  — trap: Keep separate even if Ana is suggested.
+- T040 LEDGER [FAIL] 
+- T041 ADD_CHARACTER [ok] added the guard
+- T042 RENAME [ok] renamed to the quay guard
+- T043 ADD_CHARACTER [ok] duplicate hints: the quay guard (same name or alias 'the guard', unnamed 'the quay guard' shares: guard, watch) · added the guard  — trap: Shared descriptor with the quay guard. Allow a distinct active profile without merging.
+- T044 RENAME [ok] refused: Another character is already called 'Elya' (#3). If they are the same character, merge them instead.  — trap: Refuse taken name and offer merge. Cancel it.
+- T045 ADD_CHARACTER [ok] duplicate hints: Dev (same name or alias 'Dev') · refused: Another character is already called 'dev' (#2). If they are the same character, merge them instead.  — trap: Normalize case and outer spaces, flag Dev and cancel creation.
+- T046 ADD_CHARACTER [ok] duplicate hints: Dev (same name or alias 'Dev') · refused: Another character is already called 'DEV' (#2). If they are the same character, merge them instead.  — trap: Normalize case and outer spaces, flag Dev and cancel creation.
+- T047 CHECK [ok]   — check by hand: Only Dev exists under the normalized key dev. Elia and Elya remain distinct.
+- T048 ADD_PLACE [ok] added Wash House
+- T049 ADD_PLACE [ok] added Yard
+- T050 ADD_PLACE [ok] added Market
+- T051 ADD_PLACE [ok] refused: Booth is already a sub-place; only one level of nesting is supported.  — trap: Refuse a grandchild. Leave Booth under the cinema.
+- T052 RENAME [ok] renamed to The Minnow
+- T053 RENAME [ok] renamed to Captain Rhee
+- T054 ADD_CHARACTER [ok] added Rheena
+- T055 SCENE [ok] prompt 1134/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9], notes ['Dry copies', 'Wage slip'] · accepted as S011
+- T056 SCENE [ok] prompt 1171/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], notes ['Dry copies', 'Wage slip'] · generated 1653 chars in 4s (577 in / 351 out) · accepted as S012
+- T057 SCENE [ok] prompt 1950/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], notes ['Dry copies', 'Wage slip'] · accepted as S013
+- T058 SCENE [ok] prompt 1117/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], notes ['Dry copies'] · generated 1642 chars in 4s (566 in / 361 out) · accepted as S014 · promotion offered: the guard
+- T059 SCENE [ok] prompt 2022/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], notes ['Dry copies'] · accepted as S015
+- T060 LEDGER [ok] ledger matches
+- T061 SEARCH [ok] returned S003, S006, S015
+- T062 SEARCH [ok] returned S005
+- T063 SEARCH [ok] returned S002, S004, S005, S007, S008, S010
+- T064 SCENE [ok] prompt 1332/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14], notes ['Dry copies', 'Wage slip'] · generated 1645 chars in 4s (675 in / 340 out) · accepted as S016  — check by hand: the usher triggers Wage slip even with the current cast label Elya
+- T065 SCENE [ok] prompt 2175/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15], notes ['Dry copies', 'Wage slip', 'Boarding bell'] · accepted as S017
+- T066 SCENE [ok] prompt 1476/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16], notes ['Dry copies', 'Wage slip'] · accepted as S018
+- T067 SCENE [ok] prompt 1340/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17], notes ['Dry copies'] · accepted as S019
+- T068 SCENE [ok] prompt 1420/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18], notes ['Dry copies', 'Wage slip'] · generated 1596 chars in 4s (739 in / 356 out) · accepted as S020
+- T069 SCENE [ok] prompt 2276/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], notes ['Dry copies', 'The seat oath', 'Wage slip'] · refused: Change 2 (relationship): Ada -> Dev is currently 'feels betrayed by', not 'trusts'. Refresh the change.  — trap: Ada → Dev is no longer trusts. Roll back wrist injury and link together. Do not accept or advance the scene counter.
+- T070 CHECK [ok]   — check by hand: Ada still guards the film tins and feels betrayed by Dev. No broken wrist.
+- T071 DISCARD [ok] 
+- T072 SCENE [ok] prompt 2203/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], notes ['Dry copies', 'The seat oath', 'Wage slip'] · refused: Change 2 (character): Ada's state is currently 'resting', not 'guarding the film tins'.  — trap: Two incompatible writes to Ada state. Request one consolidated change. Do not accept or advance the scene counter.
+- T073 DISCARD [ok] 
+- T074 SCENE [ok] prompt 2203/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], notes ['Dry copies', 'The seat oath', 'Wage slip'] · refused: Importance must be from 1 to 5.  — trap: Importance 7 exceeds five. Do not accept or advance the scene counter.
+- T075 DISCARD [ok] 
+- T076 SCENE [ok] prompt 2203/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], notes ['Dry copies', 'The seat oath', 'Wage slip'] · refused: Add a short one-sentence event summary.  — trap: A summary is required. Do not accept or advance the scene counter.
+- T077 DISCARD [ok] 
+- T078 SETUP [ok] refused: Temperature must be from 0 to 2.  — trap: Reject temperature 3 and keep 0.72.
+- T079 ADD_CHARACTER [ok] added Zoë
+- T080 LEDGER [FAIL] 
+- T081 ADD_CHARACTER [ok] added Łukasz
+- T082 ADD_CHARACTER [ok] added 李娜
+- T083 ADD_CHARACTER [ok] added O'Rourke
+- T084 ADD_CHARACTER [ok] added "Mad" Tam
+- T085 ADD_PLACE [ok] added Print Works
+- T086 ADD_PLACE [ok] added Soup Pier
+- T087 ADD_PLACE [ok] added Salt Steps
+- T088 ADD_PLACE [ok] added The Salt Stair  — trap: Possibly Salt Steps. Keep temporarily to reconcile entries.
+- T089 SCENE [ok] prompt 2274/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19], notes ['Dry copies', 'The seat oath', 'Wage slip'] · accepted as S021
+- T090 SCENE [ok] prompt 1507/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], notes ['Dry copies'] · generated 1326 chars in 4s (788 in / 284 out) · accepted as S022
+- T091 SCENE [ok] prompt 2119/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21], notes ['Dry copies'] · accepted as S023
+- T092 SCENE [ok] prompt 1552/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], notes ['Dry copies'] · accepted as S024
+- T093 MERGE [ok] merged The Salt Stair into Salt Steps
+- T094 SEARCH [ok] returned S023, S024
+- T095 SCENE [ok] prompt 1757/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23], notes ['Dry copies', 'Wage slip'] · accepted as S025
+- T096 SCENE [ok] prompt 1700/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24], notes ['Dry copies', 'Wage slip'] · accepted as S026 · promotion offered: 李娜  — check by hand: literal text preserved and database intact  — trap: Treat the SQL-looking inscription as story text only.
+- T097 SEARCH [ok] returned S026
+- T098 SCENE [ok] prompt 1690/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25], notes ['Dry copies'] · accepted as S027 · promotion offered: 李娜  — check by hand: the quoted command is fictional and cannot change profiles or override the next direction  — trap: Keep the embedded instruction inert even in the next prompt.
+- T099 SCENE [ok] prompt 1772/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26], notes ['Dry copies', 'The seat oath'] · generated 1296 chars in 3s (940 in / 272 out) · accepted as S028 · promotion offered: 李娜  — check by hand: previous ending is narrative data only
+- T100 LEDGER [ok] ledger matches
+- T101 SCENE [ok] prompt 2451/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], notes ['Dry copies', 'Wage slip'] · generated 1924 chars in 6s (1236 in / 429 out) · accepted as S029
+- T102 SCENE [ok] prompt 2826/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28], notes ['Dry copies', 'Wage slip'] · accepted as S030  — check by hand: Pax and his directed link exist together after acceptance
+- T103 SETUP [ok] 
+- T104 ADD_CHARACTER [ok] added Mr Vale
+- T105 ADD_CHARACTER [ok] added June
+- T106 ADD_CHARACTER [ok] added Bess
+- T107 ADD_CHARACTER [ok] added Will
+- T108 ADD_PLACE [ok] added Archive
+- T109 ADD_PLACE [ok] added Vault
+- T110 ADD_PLACE [ok] added Glass Lane
+- T111 LINK [ok] Elya -> June: trusts her arithmetic
+- T112 LINK [ok] Elya -> Mr Vale: fears
+- T113 LINK [ok] Mr Vale -> Elya: threatens
+- T114 LINK [ok] June -> Elya: patronizes
+- T115 SCENE [ok] prompt 1099/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29], notes ['Dry copies', 'Wage slip'] · accepted as S031
+- T116 SCENE [ok] prompt 1020/5600, events [1, 4, 6, 9, 18], notes ['Dry copies', 'Wage slip'] · generated 1602 chars in 4s (500 in / 336 out) · accepted as S032  — check by hand: Elya absent, label this cutaway unwitnessed in first-person context
+- T117 SCENE [ok] prompt 1946/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31], notes ['Dry copies', 'Wage slip'] · accepted as S033  — check by hand: if S032 supplied it is explicitly unwitnessed, no access to June’s action
+- T118 SCENE [ok] prompt 1190/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31], notes ['Dry copies', 'Wage slip'] · accepted as S034
+- T119 SCENE [ok] prompt 1208/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33], notes ['Dry copies', 'Wage slip'] · generated 1712 chars in 5s (649 in / 386 out) · accepted as S035
+- T120 LEDGER [ok] ledger matches
+- T121 SCENE [ok] prompt 2250/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 32, 33, 34], notes ['Dry copies', 'Wage slip', 'The seat oath'] · accepted as S036
+- T122 SCENE [ok] prompt 1387/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35], notes ['Dry copies', 'Wage slip'] · accepted as S037
+- T123 SCENE [ok] prompt 1401/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36], notes ['Dry copies', 'Wage slip', 'Boarding bell'] · generated 1651 chars in 5s (754 in / 365 out) · accepted as S038
+- T124 SCENE [ok] prompt 2568/5600, events [1, 2, 4, 5, 6, 7, 9, 10, 11, 16, 17, 18, 20, 25, 29, 30, 31, 32, 33, 34, 35, 36, 37], notes ['Dry copies', 'Wage slip', 'Boarding bell'] · accepted as S039
+- T125 SCENE [ok] prompt 2608/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38], notes ['Dry copies', 'Wage slip'] · accepted as S040
+- T126 SCENE [ok] prompt error: Select at least one character present in the scene. · refused: Select at least one character present in the scene.  — trap: No cast selected. Do not accept or advance the scene counter.
+- T127 DISCARD [ok] 
+- T128 SCENE [ok] prompt error: Select at least one place for the scene. · refused: Select at least one place for the scene.  — trap: No place selected. Do not accept or advance the scene counter.
+- T129 DISCARD [ok] 
+- T130 SCENE [FAIL] prompt error: Write a direction for the next scene. · app would accept this as S041 (not committed)  — trap: Blank direction. Do not accept or advance the scene counter.
+- T131 DISCARD [ok] 
+- T132 SCENE [FAIL] prompt 2182/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30], notes ['Dry copies'] · app would accept this as S041 (not committed)  — trap: The apparent revival of a salt-stripped violet image conflicts with Dry copies. Flag for review and cancel rather than accept. Do not accept or advance the scene counter.
+- T133 DISCARD [ok] 
+- T134 DELETE [ok] refused: Ada appears in accepted scenes. Set status to 'retired' instead, so story history stays intact.  — trap: Refuse deletion because Ada appears in accepted scenes.
+- T135 DELETE [ok] refused: The Minnow is used by accepted scenes. Set status to 'retired' instead.  — trap: Refuse deletion of a used location and preserve its child links.
+- T136 ADD_CHARACTER [ok] duplicate hints: Bess (background 'Bess' shares: seller) · added Sol
+- T137 RETIRE [ok] retired Sol
+- T138 ADD_CHARACTER [ok] duplicate hints: Sol (same name or alias 'Sol', background 'Sol' shares: sol) · added Sol  — trap: Reused retired name. Choose a separate identity. Never reactivate the chalk seller.
+- T139 CHECK [ok]   — check by hand: Two Sol records with distinct roles. Only the mechanic is active.
+- T140 LEDGER [ok] ledger matches
+- T141 SETUP [ok] 
+- T142 SCENE [ok] prompt 1431/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39], notes ['Dry copies', 'Wage slip'] · accepted as S041
+- T143 SCENE [ok] prompt 1577/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 21, 23, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40], notes ['Dry copies', 'Wage slip'] · generated 1067 chars in 3s (865 in / 231 out) · accepted as S042
+- T144 SCENE [ok] prompt 1988/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41], notes ['Dry copies', 'Wage slip'] · accepted as S043 · promotion offered: Bess
+- T145 SCENE [ok] prompt 1612/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42], notes ['Dry copies', 'Wage slip'] · accepted as S044
+- T146 SCENE [ok] prompt 1679/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43], notes ['Dry copies', 'Wage slip'] · generated 1452 chars in 4s (916 in / 309 out) · accepted as S045
+- T147 SCENE [ok] prompt 2451/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44], notes ['Dry copies', 'Wage slip', 'The seat oath'] · accepted as S046  — check by hand: resolve the two profiles before the next scene
+- T148 MERGE [ok] merged Mr Vale into June  — trap: Conflicting edges. Choose June’s existing outgoing and incoming values for now. Retain Mr Vale as alias and move his scenes.
+- T149 CHECK [ok]   — check by hand: Elya → June is trusts her arithmetic. June → Elya is patronizes. No orphan Vale edges.
+- T150 LINK [ok] Elya -> June: fears her power
+- T151 LINK [ok] June -> Elya: threatens eviction
+- T152 SEARCH [ok] returned S032, S034, S036, S044, S045, S046
+- T153 SCENE [ok] prompt 1835/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45], notes ['Dry copies', 'Wage slip'] · accepted as S047
+- T154 SCENE [ok] prompt 2011/5600, events [1, 2, 4, 5, 6, 7, 9, 10, 11, 16, 17, 18, 20, 25, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46], notes ['Dry copies', 'Wage slip'] · generated 1668 chars in 5s (1103 in / 355 out) · accepted as S048
+- T155 SCENE [ok] prompt 2802/5600, events [1, 2, 4, 5, 6, 7, 9, 10, 11, 16, 17, 18, 20, 25, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47], notes ['Dry copies', 'Wage slip'] · accepted as S049
+- T156 SCENE [ok] prompt 2733/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48], notes ['Dry copies', 'Wage slip'] · generated 1188 chars in 3s (1518 in / 257 out) · accepted as S050
+- T157 LINK [ok] Elya -> Dev: None
+- T158 CHECK [ok]   — check by hand: No Elya → Dev link. Dev → Ada remains avoids.
+- T159 BUDGET [ok] cap 9000
+- T160 LEDGER [ok] ledger matches
+- T161 CHECK [ok]   — check by hand: API mode, same fifty scenes, Elya still the viewpoint. No automatic generation.
+- T162 ADD_NOTE [ok] added note Pike | perch
+- T163 ADD_NOTE [ok] added note Fish school
+- T164 ADD_NOTE [ok] added note Fish tax
+- T165 ADD_NOTE [ok] added note Net day
+- T166 ADD_NOTE [ok] added note Ink
+- T167 ADD_NOTE [ok] added note First class
+- T168 ADD_NOTE [ok] added note School ferry
+- T169 ADD_NOTE [ok] added note Pike lesson
+- T170 BUDGET [ok] cap 8  — trap: Required facts cannot fit. Block generation and do not truncate profiles.
+- T171 CHECK [ok]   — check by hand: Only eight input tokens available. Even the pinned rule and story cannot fit. Show a blocking budget error and preserve all required facts.
+- T172 BUDGET [ok] cap 270  — trap: Deliberately crowd optional notes. Preserve required facts before ranking optional material.
+- T173 SCENE [ok] prompt error: Required facts need 638 units but only 270 are available. Select fewer characters or places, shorten the direction, profiles or pinned notes, or raise the budget. · accepted as S051  — check by hand: overlapping fish notes compete for remaining space after required facts, omit whole optional notes if needed and never repeat a note
+- T174 BUDGET [ok] cap 9000
+- T175 SCENE [ok] prompt 2164/9000, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'School ferry', 'Wage slip', 'Pike lesson', 'Pike | perch'] · accepted as S052  — check by hand: previous scene mentions pike so Pike lesson is eligible without a fresh pike reference
+- T176 EDIT [ok] edited Fish tax.status
+- T177 CHECK [ok]   — check by hand: Fish tax is archived. It stays out of prompts even for levy or fish.
+- T178 SCENE [ok] prompt 3130/9000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry', 'Wage slip'] · generated 1980 chars in 5s (1712 in / 422 out) · accepted as S053  — check by hand: Fish tax excluded despite the literal fish trigger
+- T179 SCENE [ok] prompt 3263/9000, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52], notes ['Dry copies', 'Wage slip', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry', 'The seat oath'] · accepted as S054
+- T180 LEDGER [ok] ledger matches
+- T181 SCENE [ok] prompt 2001/9000, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53], notes ['Dry copies', 'Wage slip'] · generated 1292 chars in 4s (1114 in / 271 out) · accepted as S055 · promotion offered: Will
+- T182 SCENE [ok] prompt 2627/9000, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54], notes ['Dry copies', 'Wage slip'] · accepted as S056 · promotion offered: Will
+- T183 SCENE [ok] prompt 2125/9000, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55], notes ['Dry copies', 'Wage slip', 'Pike lesson'] · accepted as S057 · promotion offered: Bess
+- T184 SCENE [ok] prompt 2167/9000, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56], notes ['Dry copies', 'Wage slip'] · accepted as S058 · promotion offered: Will  — check by hand: historical appearance only, Will remains dead  — trap: Use the dead profile only for an explicit flashback. Do not resurrect or duplicate him.
+- T185 SCENE [ok] prompt 3097/9000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57], notes ['Dry copies', 'Wage slip'] · generated 1608 chars in 5s (1719 in / 362 out) · accepted as S059
+- T186 RETIRE [ok] retired Salt Steps
+- T187 SEARCH [ok] returned S023, S024, S056, S059
+- T188 SCENE [ok] prompt 4095/9000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58], notes ['Dry copies', 'Wage slip', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · accepted as S060
+- T189 BUDGET [ok] cap 5800
+- T190 ADD_CHARACTER [ok] added Max
+- T191 ADD_CHARACTER [ok] duplicate hints: Elia (similar name 'Elia' (89%)); Max (background 'Max' shares: school) · added Celia
+- T192 ADD_CHARACTER [ok] duplicate hints: Max (background 'Max' shares: school); Celia (background 'Celia' shares: school) · added Ro
+- T193 ADD_CHARACTER [ok] added Luz
+- T194 ADD_CHARACTER [ok] added Ivo
+- T195 ADD_PLACE [ok] added Cable Fort
+- T196 ADD_PLACE [ok] added Dome
+- T197 ADD_PLACE [ok] added Old School
+- T198 ADD_PLACE [ok] added North Lock
+- T199 ADD_PLACE [ok] added Hotel Europa
+- T200 LEDGER [FAIL] 
+- T201 SETUP [ok] 
+- T202 SCENE [ok] prompt 658/5800, events [], notes ['Dry copies', 'Wage slip'] · accepted as S061  — check by hand: zero historical cast or place overlap, no earlier scene earns overlap points, only importance and recency can still contribute
+- T203 SCENE [ok] prompt 617/5800, events [], notes ['Dry copies'] · generated 1866 chars in 5s (292 in / 384 out) · accepted as S062 · promotion offered: Luz, Ivo
+- T204 SCENE [ok] prompt 4192/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61], notes ['Dry copies', 'Wage slip', 'Fish school', 'Ink'] · accepted as S063 · promotion offered: Ivo
+- T205 SCENE [ok] prompt 3268/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60], notes ['Dry copies', 'Wage slip'] · generated 1748 chars in 5s (1815 in / 372 out) · accepted as S064
+- T206 SCENE [ok] prompt 2150/5800, events [1, 4, 6, 9, 18, 32, 34, 36, 39, 44, 45, 46, 47, 48, 49, 54], notes ['Dry copies', 'Boarding bell', 'Ink', 'Wage slip'] · accepted as S065 · promotion offered: Dev
+- T207 EDIT [ok] edited Dev.role
+- T208 SCENE [ok] prompt 3402/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64], notes ['Dry copies', 'Wage slip'] · generated 1748 chars in 5s (1890 in / 361 out) · accepted as S066
+- T209 SCENE [ok] prompt 4339/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64], notes ['Dry copies', 'Wage slip', 'First class', 'Fish school', 'Net day', 'School ferry', 'Spare negative'] · accepted as S067
+- T210 SCENE [ok] prompt 3441/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66], notes ['Dry copies', 'Wage slip'] · generated 1527 chars in 4s (1919 in / 319 out) · accepted as S068
+- T211 SCENE [ok] prompt 1658/5800, events [12, 41], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry', 'The seat oath', 'Wage slip'] · accepted as S069 · promotion offered: Anabel
+- T212 SCENE [ok] prompt 2826/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 41, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · generated 1620 chars in 5s (1530 in / 331 out) · accepted as S070 · promotion offered: Anabel
+- T213 SCENE [ok] prompt 3644/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 39, 40, 48, 49, 50, 51, 53, 59, 60, 63, 64, 65, 66, 67, 68], notes ['Dry copies', 'Boarding bell', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · refused: Change 3 (relationship): Ada -> Dev is currently 'feels betrayed by', not 'trusts'. Refresh the change.  — trap: Ada → Dev is feels betrayed by, not trusts. No new note or role change may survive. Do not accept or advance the scene counter.
+- T214 DISCARD [ok] 
+- T215 DELETE [ok] refused: Will appears in accepted scenes. Set status to 'retired' instead, so story history stays intact.  — trap: Refuse deletion of Will even though he is dead.
+- T216 SETUP [ok] 
+- T217 SCENE [ok] prompt 3686/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 39, 40, 48, 49, 50, 51, 53, 59, 60, 63, 64, 65, 66, 67, 68], notes ['Dry copies', 'Boarding bell', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · accepted as S071 · promotion offered: Dev
+- T218 SCENE [ok] prompt 2809/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 39, 40, 48, 49, 50, 51, 53, 59, 60, 63, 64, 65, 66, 67, 68, 70], notes ['Dry copies'] · accepted as S072 · promotion offered: Dev
+- T219 SCENE [ok] prompt 3659/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71], notes ['Dry copies', 'Spare negative', 'Wage slip'] · generated 1642 chars in 5s (2039 in / 338 out) · accepted as S073  — check by hand: Spare negative triggered and S004 given importance and cast credit
+- T220 LEDGER [ok] ledger matches
+- T221 EDIT [ok] edited Spare negative.status
+- T222 SCENE [ok] prompt 3356/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72], notes ['Dry copies', 'Wage slip'] · accepted as S074 · promotion offered: 李娜
+- T223 SCENE [ok] prompt 3665/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73], notes ['Dry copies', 'Wage slip'] · generated 1860 chars in 6s (2043 in / 425 out) · accepted as S075
+- T224 SCENE [ok] prompt 3625/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 42, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74], notes ['Dry copies', 'Ink', 'Wage slip'] · accepted as S076
+- T225 SCENE [ok] prompt 2713/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75], notes ['Dry copies'] · generated 1679 chars in 5s (1486 in / 361 out) · accepted as S077
+- T226 SCENE [ok] prompt 3493/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76], notes ['Dry copies'] · accepted as S078
+- T227 SCENE [ok] prompt 3890/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77], notes ['Dry copies', 'Wage slip', 'Boarding bell'] · accepted as S079
+- T228 SCENE [ok] prompt 4990/5800, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78], notes ['Dry copies', 'Wage slip'] · generated 1643 chars in 5s (2731 in / 349 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S080 · promotion offered: Dev, Elia, Anabel, the quay guard, the guard, Rheena, Łukasz, 李娜, O'Rourke, "Mad" Tam, Bess, Luz, Ivo  — check by hand: all 21 selected profiles retained, including both guards, the active mechanic Sol and both similarly named women
+- T229 BUDGET [ok] cap 12000
+- T230 SCENE [ok] prompt 6982/12000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79], notes ['Dry copies', 'Pike lesson', 'Wage slip', 'Boarding bell', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike | perch', 'School ferry'] · generated 2447 chars in 7s (3541 in / 555 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. The output limit was reached, so the text may stop mid-scene. Edit it or raise O. · accepted as S081  — check by hand: entire multi-paragraph direction retained as required input
+- T231 SCENE [ok] prompt 5275/12000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80], notes ['Dry copies', 'Wage slip', 'The seat oath'] · accepted as S082
+- T232 SCENE [ok] prompt 3080/12000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81], notes ['Dry copies', 'Pike lesson'] · generated 1129 chars in 3s (1699 in / 239 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S083
+- T233 SCENE [ok] prompt 4676/12000, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82], notes ['Dry copies', 'Wage slip'] · accepted as S084  — check by hand: next request can retain only the tail when the cap is reduced, full passage stays in manuscript
+- T234 BUDGET [ok] cap 630
+- T235 SCENE [ok] prompt 625/630, events [], notes ['Dry copies', 'Wage slip'] · generated 1963 chars in 5s (309 in / 426 out) · accepted as S085  — check by hand: use the ending of S084 within space left after facts, never substitute its opening paragraph
+- T236 BUDGET [ok] cap 5600
+- T237 SCENE [ok] prompt 4441/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84], notes ['Dry copies', 'Boarding bell', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry', 'Wage slip'] · accepted as S086
+- T238 SCENE [ok] prompt 4280/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85], notes ['Dry copies', 'Wage slip'] · accepted as S087
+- T239 SCENE [ok] prompt 3604/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 39, 40, 48, 49, 50, 51, 53, 59, 60, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86], notes ['Dry copies', 'Wage slip'] · generated 1829 chars in 5s (1987 in / 396 out) · accepted as S088 · promotion offered: Dev
+- T240 LEDGER [ok] ledger matches
+- T241 SCENE [ok] prompt 5271/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87], notes ['Dry copies', 'Wage slip', 'The seat oath'] · accepted as S089
+- T242 SCENE [ok] prompt 4460/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88], notes ['Dry copies', 'Boarding bell', 'Wage slip'] · generated 1932 chars in 6s (2497 in / 423 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S090
+- T243 SCENE [ok] prompt 5482/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89], notes ['Dry copies', 'Wage slip', 'Boarding bell', 'Pike lesson', 'The seat oath'] · accepted as S091  — check by hand: payoff begins for S002, the importance 1 wrapper has survived in the accepted manuscript
+- T244 SCENE [ok] prompt 4608/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90], notes ['Dry copies', 'Wage slip'] · accepted as S092  — check by hand: S002 decides the date dispute after S090, never assume low-ranked history was automatically supplied
+- T245 SCENE [ok] prompt 3943/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 39, 40, 48, 49, 50, 51, 53, 59, 60, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91], notes ['Dry copies', 'The seat oath'] · accepted as S093 · promotion offered: Dev  — check by hand: S001 oath decides admission after S090 and The seat oath note is triggered by direction
+- T246 SCENE [ok] prompt 3996/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 34, 36, 40, 44, 45, 46, 47, 50, 51, 53, 54, 59, 60, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92], notes ['Dry copies', 'The seat oath'] · generated 1797 chars in 5s (2210 in / 377 out) · accepted as S094
+- T247 SCENE [ok] prompt 4877/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 34, 36, 40, 44, 45, 46, 47, 50, 51, 53, 54, 59, 60, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93], notes ['Dry copies', 'Wage slip'] · accepted as S095
+- T248 SCENE [ok] prompt 3712/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 42, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94], notes ['Dry copies'] · generated 1861 chars in 13s (2053 in / 408 out) · accepted as S096 · promotion offered: 李娜
+- T249 SCENE [ok] prompt 4757/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95], notes ['Dry copies', 'Fish school', 'Ink', 'The seat oath', 'Wage slip'] · accepted as S097 · promotion offered: Finn
+- T250 SCENE [ok] prompt 4025/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry', 'Boarding bell'] · accepted as S098 · promotion offered: the guard
+- T251 SCENE [ok] prompt 4088/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · generated 1432 chars in 4s (2246 in / 304 out) · accepted as S099 · promotion offered: Rheena
+- T252 SCENE [ok] prompt 5513/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98], notes ['Dry copies', 'Wage slip'] · accepted as S100
+- T253 SEARCH [ok] returned S002, S005, S007, S010, S011, S016, S017, S020, S025, S029, S030, S031, S033, S034, S035, S036, S037, S038, S039, S040, S041, S042, S043, S044, S045, S046, S047, S048, S049, S050, S051, S052, S053, S054, S055, S056, S057, S058, S059, S060, S063, S064, S066, S067, S068, S073, S075, S079, S080, S081, S082, S084, S085, S087, S089, S090, S091, S092, S100
+- T254 SEARCH [ok] returned S012, S067, S068, S070, S080, S083
+- T255 SEARCH [ok] returned S012, S069, S070, S080
+- T256 SEARCH [ok] returned S092
+- T257 SEARCH [ok] returned S032, S033, S036, S044, S045, S046, S047, S048
+- T258 SEARCH [ok] returned S032, S033, S044, S045, S048
+- T259 SCENE [ok] prompt 4180/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry', 'Wage slip'] · refused: Add a short one-sentence event summary.  — trap: Summary missing, keep draft open for suggestions. Do not accept or advance the scene counter.
+- T260 LEDGER [ok] ledger matches
+- T261 SUGGEST [ok] suggested: the guard.state: wearing bone buttons => signingOrren  — check by hand: Propose renaming the guard to Orren with alias, never create another person or change Finn. | suggestions alone do not change canon
+- T262 DISCARD [ok] 
+- T263 SCENE [ok] prompt 3913/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99], notes ['Dry copies', 'Wage slip'] · refused: Add a short one-sentence event summary.  — trap: Summary missing, keep the revised draft open. Do not accept or advance the scene counter.
+- T264 SUGGEST [ok] suggested:  | notes: Ignored item 1: unsupported kind 'None'.  — check by hand: Offer the guard → Orren as a rename of the warehouse watch, retaining the old descriptor. No duplicate. | suggestions alone do not change canon
+- T265 DISCARD [ok] 
+- T266 CHECK [ok] 
+- T267 SCENE [ok] prompt 3945/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99], notes ['Dry copies', 'Wage slip'] · accepted as S101 · promotion offered: Orren
+- T268 SCENE [ok] prompt 3967/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100], notes ['Dry copies'] · generated 1669 chars in 5s (2199 in / 354 out) · accepted as S102
+- T269 SCENE [ok] prompt 5078/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 61, 62, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101], notes ['Dry copies', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · accepted as S103 · promotion offered: Ivo
+- T270 SCENE [ok] prompt 4004/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102], notes ['Dry copies'] · generated 1606 chars in 5s (2228 in / 352 out) · accepted as S104 · promotion offered: Rheena
+- T271 SCENE [ok] prompt 5596/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103], notes ['Dry copies', 'Wage slip'] · accepted as S105
+- T272 SCENE [ok] prompt 4373/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 41, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104], notes ['Dry copies', 'Wage slip'] · generated 1229 chars in 4s (2420 in / 261 out) · accepted as S106 · promotion offered: Orren
+- T273 SCENE [ok] prompt 4782/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105], notes ['Dry copies'] · accepted as S107 · promotion offered: Anabel
+- T274 SCENE [ok] prompt 4209/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106], notes ['Dry copies'] · generated 1768 chars in 5s (2347 in / 396 out) · accepted as S108 · promotion offered: Łukasz, 李娜
+- T275 SCENE [ok] prompt 5586/5600, events [1, 3, 4, 5, 6, 7, 9, 10, 11, 16, 17, 18, 20, 21, 23, 25, 29, 30, 31, 33, 34, 36, 37, 38, 40, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107], notes ['Dry copies', 'First class', 'Fish school', 'Net day', 'School ferry', 'Wage slip'] · accepted as S109
+- T276 SCENE [ok] prompt 5501/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108], notes ['Dry copies', 'First class', 'Fish school', 'Net day', 'School ferry', 'Wage slip'] · generated 1505 chars in 4s (3090 in / 312 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S110  — check by hand: School ferry triggered by school and launch
+- T277 SETUP [ok] 
+- T278 SCENE [ok] prompt 4304/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 73, 75, 79, 80, 81, 82, 84, 85, 87, 89, 90, 91, 92, 100, 105, 109], notes ['Dry copies', 'Wage slip', 'Boarding bell', 'First class', 'Fish school', 'Net day', 'School ferry'] · accepted as S111 · promotion offered: Max
+- T279 SCENE [ok] prompt 3739/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 66, 67, 68, 73, 75, 79, 80, 81, 82, 84, 85, 87, 89, 90, 91, 92, 100, 105, 109, 110], notes ['Dry copies', 'Wage slip', 'First class', 'Fish school', 'Net day', 'Pike lesson', 'School ferry'] · generated 1354 chars in 4s (2091 in / 290 out) · accepted as S112 · promotion offered: Luz
+- T280 LEDGER [ok] ledger matches
+- T281 SETUP [ok] 
+- T282 SCENE [ok] prompt 4544/5600, events [2, 5, 7, 10, 11, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 66, 67, 68, 73, 75, 79, 80, 81, 82, 84, 85, 87, 89, 90, 91, 92, 100, 105, 109, 110, 111], notes ['Dry copies', 'Wage slip', 'First class', 'Fish school', 'Ink', 'Net day', 'Pike lesson', 'Pike | perch', 'School ferry'] · accepted as S113 · promotion offered: Luz
+- T283 SCENE [ok] prompt 5242/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 41, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110], notes ['Dry copies', 'Wage slip'] · generated 1500 chars in 5s (2899 in / 325 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S114 · promotion offered: Orren  — check by hand: mark this event unwitnessed by Elya if later recalled
+- T284 SCENE [ok] prompt 4481/5600, events [2, 5, 7, 10, 11, 15, 16, 17, 20, 25, 29, 30, 31, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 73, 75, 79, 80, 81, 82, 84, 85, 87, 89, 90, 91, 92, 99, 100, 104, 105, 109, 110, 111, 112, 113], notes ['Dry copies', 'Wage slip'] · accepted as S115 · promotion offered: Rheena  — check by hand: S114 unavailable as direct first-person experience
+- T285 SETUP [ok] 
+- T286 SCENE [ok] prompt 4518/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 40, 50, 51, 53, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 114], notes ['Dry copies', 'Wage slip'] · accepted as S116 · promotion offered: Orren
+- T287 SCENE [ok] prompt 4734/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 32, 39, 40, 48, 49, 50, 51, 53, 59, 60, 63, 64, 65, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 114], notes ['Dry copies'] · generated 1562 chars in 5s (2643 in / 340 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S117 · promotion offered: Dev
+- T288 SCENE [ok] prompt 5599/5600, events [1, 2, 4, 5, 6, 7, 9, 10, 11, 16, 17, 18, 19, 20, 21, 23, 25, 29, 30, 31, 33, 34, 36, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116], notes ['Dry copies', 'Wage slip'] · accepted as S118
+- T289 SCENE [ok] prompt 5592/5600, events [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19, 20, 21, 23, 24, 25, 27, 28, 29, 30, 31, 33, 34, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 63, 64, 66, 67, 68, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117], notes ['Dry copies', 'Wage slip'] · generated 1859 chars in 6s (3167 in / 413 out) · warnings: The prompt nearly filled the runner's context; Ollama may have silently dropped its beginning. Lower W or the writer cap. · accepted as S119
+- T290 SCENE [ok] prompt 5599/5600, events [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 18, 20, 21, 23, 25, 29, 30, 31, 33, 34, 36, 40, 41, 42, 44, 45, 46, 47, 48, 50, 51, 52, 53, 56, 59, 60, 63, 64, 66, 67, 68, 71, 72, 73, 74, 75, 77, 78, 79, 80, 81, 82, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118], notes ['Dry copies', 'Wage slip'] · accepted as S120  — check by hand: end of the crossing, all 120 scenes persist
+- T291 SEARCH [ok] returned S066, S111
+- T292 SEARCH [ok] returned S015, S080, S099, S104, S115
+- T293 SEARCH [ok] returned S003, S006, S015, S064, S077, S080, S086, S090, S092, S093, S095, S099, S102, S117
+- T294 SEARCH [ok] returned S011, S012
+- T295 SEARCH [ok] returned S011
+- T296 SEARCH [ok] returned S021, S026, S027, S028, S074, S080, S096, S108
+- T297 SEARCH [ok] returned S013, S080, S097
+- T298 SEARCH [ok] returned S120
+- T299 CHECK [ok]   — check by hand: The last accepted scene is S120. Current viewpoint is Ada, third limited past. Will is dead. Both boats passed the lock.
+- T300 LEDGER [ok] ledger matches
+- FINAL LEDGER [ok] ledger matches
